@@ -7,6 +7,42 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (n, pad = 2) =>
   String(n).padStart(pad, '0').replace(/\d/g, (d) => AR[+d]);
 
+/* ── 0. screenshot mode: ?shot=1 skips the gate and the reveals ── */
+const QS = new URLSearchParams(location.search);
+const SHOTMODE = QS.has('shot');
+if (SHOTMODE) {
+  document.documentElement.classList.add('shot');
+  document.body.classList.remove('locked');
+  document.body.classList.add('opened');
+  let y = parseFloat(QS.get('y') || '0');
+  if (QS.has('only')) {
+    const all = document.querySelectorAll('main > *');
+    const k = +QS.get('only');
+    all.forEach((el, i) => { if (i !== k) el.style.display = 'none'; });
+    if (all[k]) { all[k].style.marginTop = '0'; }
+    y = 844 * +(QS.get('t') || 0);
+  }
+  if (QS.has('sec')) {
+    const sec = document.querySelectorAll('main > *')[+QS.get('sec')];
+    const j = +(QS.get('t') || 0);
+    if (sec) y = sec.getBoundingClientRect().top + window.scrollY + 844 * j;
+  }
+  document.body.style.marginTop = (-y) + 'px';
+  if (QS.has('report')) {
+    const secs = [...document.querySelectorAll('main > *')].map((el, i) => ({
+      i, tag: el.tagName.toLowerCase(), cls: el.className,
+      top: Math.round(el.getBoundingClientRect().top + window.scrollY),
+      h: Math.round(el.getBoundingClientRect().height)
+    }));
+    const r = document.querySelector('.intro .reveal');
+    const cs = r ? getComputedStyle(r) : null;
+    document.title = 'SECS' + JSON.stringify({docH: document.documentElement.scrollHeight, secs,
+      introOpacity: cs ? cs.opacity : 'none',
+      cs: cs ? [cs.visibility, cs.color, cs.fontSize, cs.fontFamily, cs.display, cs.transform].join('|') : 'none', introText: (document.querySelector('.intro')||{}).innerText ? document.querySelector('.intro').innerText.slice(0,40) : 'EMPTY',
+      shotCls: document.documentElement.className});
+  }
+}
+
 /* ── 1. the envelope: flat photographic pieces, translate only ── */
 
 const gate = document.getElementById('gate');

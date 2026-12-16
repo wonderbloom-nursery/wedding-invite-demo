@@ -182,7 +182,7 @@ body.opened .reveal{will-change:opacity,transform}
 .env__photo{position:absolute;inset:0;background:url(hall.jpg) center/cover no-repeat;opacity:0}
 .env__photo::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(28,20,15,.62) 0%,rgba(28,20,15,.12) 24%,rgba(28,20,15,.34) 52%,rgba(22,16,11,.82) 82%,rgba(18,13,9,.94) 100%);
+  background:linear-gradient(180deg,rgba(28,20,15,.46) 0%,rgba(28,20,15,.10) 26%,rgba(24,17,12,.16) 56%,rgba(22,16,11,.50) 84%,rgba(18,13,9,.66) 100%);
 }
 .card__content{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -836,3 +836,80 @@ body.opened .hero__img{transform:scale(1)}
   }
   .reveal{opacity:1;transform:none}
 }
+
+/* ══ print pass: type on the surface, photography full-bleed ══ */
+
+.count__grid{gap:0;margin-top:16px;border-top:1px solid rgba(251,247,238,.18);padding-top:20px}
+.count__cell{padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.count__cell+.count__cell{border-right:1px solid rgba(251,247,238,.14)}
+.count__cell b{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:26px;letter-spacing:.02em}
+.count__cell span{font-size:9.5px;letter-spacing:.16em;color:rgba(251,247,238,.55)}
+
+.when{position:relative;min-height:78svh;display:flex;align-items:flex-end;overflow:hidden;background:#1A1310}
+.when__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+.when__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.34) 0%,rgba(20,14,10,0) 34%,rgba(18,12,9,.62) 78%,rgba(16,11,8,.86) 100%)}
+.when__content{position:relative;z-index:2;width:100%;padding:0 26px 52px;color:var(--cream)}
+.when__venue{margin:0;font-family:'Aref Ruqaa',serif;font-weight:400;font-size:30px;line-height:1.5;color:#fff}
+.when__addr{margin:6px 0 0;font-size:12.5px;color:rgba(251,247,238,.72)}
+.when__date{margin:15px 0 0;padding-top:14px;border-top:1px solid rgba(251,247,238,.22);font-size:12.5px;letter-spacing:.06em;color:rgba(251,247,238,.92)}
+
+.links{display:flex;gap:28px;justify-content:center;padding:24px 26px 4px;background:var(--paper)}
+.linkline{appearance:none;border:0;background:none;padding:0 0 5px;font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--ink);border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none}
+.linkline:hover,.linkline:focus-visible{border-color:var(--ink);outline:none}
+
+.gal{padding:0;background:var(--paper)}
+.gal__head{padding:66px 26px 26px}
+.gal__head .h2{margin-bottom:0}
+.shot{position:relative;margin:0}
+.shot img{width:100%;height:72svh;object-fit:cover}
+figure.shot::after{content:'';position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(180deg,rgba(18,12,9,0),rgba(18,12,9,.58));pointer-events:none}
+.shot figcaption{position:absolute;inset:auto auto 20px 24px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.22em;color:rgba(251,247,238,.92)}
+
+.guide{padding:60px 26px 54px}
+.guide__grid{display:block}
+.tile{padding:17px 0 16px;border-top:1px solid var(--line)}
+.tile:first-child{border-top:0;padding-top:0}
+.tile svg{display:none}
+.tile b{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:17.5px;margin-bottom:2px}
+.tile span{font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
+
+.prog{padding:66px 26px 62px}
+.timeline time{font-family:'Aref Ruqaa',serif;font-size:15px;font-weight:400;color:var(--claret)}
+
+.rsvp{padding:64px 26px 44px}
+.rsvp__card{padding:0;border-radius:0;background:none;box-shadow:none}
+.field input,.field textarea{padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.field input:focus,.field textarea:focus{box-shadow:none;border-color:var(--ink)}
+.seg{padding:0;border-radius:0;background:none;border-bottom:1px solid var(--line);gap:0}
+.seg__opt{border-radius:0;height:44px;box-shadow:none;background:none;color:var(--muted)}
+.seg__opt.is-on{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--claret)}
+.stepper{padding:0;border:0;background:none}
+.stepper button{border-radius:0;background:none;color:var(--ink);font-size:19px;width:30px}
+.btn{border-radius:2px}
+.foot{padding-top:58px}
+html.shot .gate{display:none!important}
+html.shot .reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+html.shot .hero__img{transform:scale(1)!important}
+html.shot .reveal{will-change:auto!important}
+html.shot .grain::after{display:none!important}
+
+/* rtl: timeline mirrors to the right */
+.timeline li{grid-template-columns:64px 1fr}
+.timeline time{grid-column:1;grid-row:1;text-align:right;padding-right:0}
+.timeline div{grid-column:2;grid-row:1}
+.timeline::before{left:auto;right:63px}
+.timeline li::after{left:auto;right:60px}
+/* let the candle photograph read */
+.count__veil{background:linear-gradient(180deg,rgba(16,11,8,.72),rgba(16,11,8,.34) 45%,rgba(16,11,8,.80))}
+/* rtl captions */
+.shot figcaption{inset:auto 24px 20px auto}
+
+.field textarea{resize:none;min-height:92px}
+
+/* deterministic heights for capture: pin svh so layout is identical run to run */
+html.shot .hero{min-height:780px}
+html.shot .when{min-height:640px}
+html.shot .shot img{height:560px}
+html.shot .band img{height:560px}
+
+figure.shot figcaption{text-shadow:0 2px 12px rgba(14,9,6,.72),0 0 2px rgba(14,9,6,.5)}
