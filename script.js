@@ -1,218 +1,184 @@
-/* ==========================================================
-   Arabic wedding invitation · demo logic
-   ========================================================== */
+/* ── أحمد & مريم — دعوة زفاف ───────────────────────────── */
 
-/* ---- EDIT THESE FOR A REAL WEDDING ---- */
-const WEDDING = {
-  startISO: '2027-03-12T19:00:00+02:00', // 2027-03-12 19:00 Cairo (UTC+2)
-  icsStartUTC: '20270312T170000Z',
-  icsEndUTC:   '20270313T000000Z',
-  title: 'فرح أحمد ومريم',
-  venue: 'قاعة الياسمين، طريق الأهرام، الجيزة',
-  mapQuery: 'قاعة الياسمين طريق الأهرام الجيزة',
-  // Placeholder: the couple's WhatsApp number. Currently the demo owner's own
-  // number so the RSVP can be tested end to end. Replace with the couple's.
-  coupleWhatsApp: '201125140286'
+const WEDDING_DATE = new Date('2027-03-12T20:00:00+02:00');
+const WHATSAPP = '201125140286'; /* placeholder: the couple's number goes here */
+const AR = '٠١٢٣٤٥٦٧٨٩';
+
+const toAr = (n, pad = 2) =>
+  String(n).padStart(pad, '0').replace(/\d/g, (d) => AR[+d]);
+
+/* ── 1. the envelope ─────────────────────────────────────── */
+
+const gate = document.getElementById('gate');
+const openBtn = document.getElementById('openBtn');
+
+function openInvite() {
+  if (!gate || gate.classList.contains('is-open')) return;
+  gate.classList.add('is-open');
+  document.body.classList.remove('locked');
+  document.body.classList.add('opened');
+  window.setTimeout(() => { gate.style.display = 'none'; }, 900);
+}
+
+openBtn?.addEventListener('click', openInvite);
+gate?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') openInvite();
+});
+
+/* ── 2. countdown ────────────────────────────────────────── */
+
+const cd = {
+  d: document.getElementById('cd-d'),
+  h: document.getElementById('cd-h'),
+  m: document.getElementById('cd-m'),
+  s: document.getElementById('cd-s'),
 };
 
-/* ================= ENVELOPE ================= */
-(function envelope(){
-  const stage = document.getElementById('stage');
-  const env   = document.getElementById('env');
-  const hint  = document.getElementById('stageHint');
-  const page  = document.getElementById('page');
-  let opened = false;
+function tickCountdown() {
+  if (!cd.d) return;
+  const diff = WEDDING_DATE.getTime() - Date.now();
+  const left = Math.max(diff, 0);
+  const d = Math.floor(left / 86400000);
+  const h = Math.floor((left % 86400000) / 3600000);
+  const m = Math.floor((left % 3600000) / 60000);
+  const s = Math.floor((left % 60000) / 1000);
+  cd.d.textContent = toAr(d);
+  cd.h.textContent = toAr(h);
+  cd.m.textContent = toAr(m);
+  cd.s.textContent = toAr(s);
+}
+tickCountdown();
+window.setInterval(tickCountdown, 1000);
 
-  function open(){
-    if (opened) return;
-    opened = true;
-    env.classList.add('open');
-    hint.style.opacity = '0';
-    hint.style.transition = 'opacity .35s';
-    setTimeout(() => {
-      stage.classList.add('gone');
-      page.classList.add('in');
-      document.body.classList.remove('locked');
-      window.scrollTo(0, 0);
-      revealNow();
-    }, 1850);
-  }
+/* ── 3. reveal on scroll ─────────────────────────────────── */
 
-  env.addEventListener('click', open);
-  env.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+const revealEls = [...document.querySelectorAll('.reveal')];
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('in'));
+}
+
+/* stagger siblings inside the same section */
+document.querySelectorAll('.timeline, .guide__grid').forEach((group) => {
+  [...group.querySelectorAll('.reveal')].forEach((el, i) => {
+    el.style.transitionDelay = `${i * 90}ms`;
   });
-})();
+});
 
-/* ================= COUNTDOWN ================= */
-(function countdown(){
-  const target = new Date(WEDDING.startISO).getTime();
-  const el = {
-    d: document.getElementById('u-d'),
-    h: document.getElementById('u-h'),
-    m: document.getElementById('u-m'),
-    s: document.getElementById('u-s')
-  };
-  const note = document.getElementById('countNote');
-  const pad = n => String(n).padStart(2, '0');
-  const last = {};
+/* ── 4. add to calendar (.ics) ───────────────────────────── */
 
-  function set(node, key, value){
-    if (node.textContent === value) return;
-    node.textContent = value;
-    if (last[key] !== undefined){
-      node.classList.add('tick');
-      setTimeout(() => node.classList.remove('tick'), 200);
-    }
-    last[key] = value;
-  }
+const icsBtn = document.getElementById('icsBtn');
 
-  function tick(){
-    const diff = target - Date.now();
-    if (diff <= 0){
-      ['d','h','m','s'].forEach(k => set(el[k], k, k === 'd' ? '0' : '00'));
-      note.textContent = 'ألف مبروك · النهاردة الفرح';
-      return;
-    }
-    const sec = Math.floor(diff / 1000);
-    set(el.d, 'd', String(Math.floor(sec / 86400)));
-    set(el.h, 'h', pad(Math.floor(sec % 86400 / 3600)));
-    set(el.m, 'm', pad(Math.floor(sec % 3600 / 60)));
-    set(el.s, 's', pad(sec % 60));
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-
-/* ================= MAP ================= */
-(function map(){
-  const url = 'https://www.google.com/maps/search/?api=1&query=' +
-              encodeURIComponent(WEDDING.mapQuery);
-  document.getElementById('mapBtn').href = url;
-  document.getElementById('mapThumb').href = url;
-})();
-
-/* ================= ADD TO CALENDAR (.ics) ================= */
-(function calendar(){
-  const ics = [
+icsBtn?.addEventListener('click', () => {
+  const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//wedding-invite-demo//AR//EN',
+    'PRODID:-//Yasmin Hall//Wedding//AR',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'UID:wedding-demo-2027@invite.local',
-    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
-    'DTSTART:' + WEDDING.icsStartUTC,
-    'DTEND:'   + WEDDING.icsEndUTC,
-    'SUMMARY:' + WEDDING.title,
-    'LOCATION:' + WEDDING.venue,
-    'DESCRIPTION:' + 'حفل زفاف · الاستقبال من ٦:٣٠ مساءً',
+    'UID:ahmed-mariam-20270312@wedding',
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+    'DTSTART:20270312T180000Z',
+    'DTEND:20270313T000000Z',
+    'SUMMARY:حفل زفاف أحمد ومريم',
+    'LOCATION:قاعة الياسمين، طريق الهرم، الجيزة',
+    'DESCRIPTION:نتشرف بحضوركم حفل زفاف أحمد ومريم.',
     'BEGIN:VALARM',
-    'TRIGGER:-P1D',
+    'TRIGGER:-PT3H',
     'ACTION:DISPLAY',
-    'DESCRIPTION:' + WEDDING.title,
+    'DESCRIPTION:حفل زفاف أحمد ومريم',
     'END:VALARM',
     'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
-
-  document.getElementById('icsBtn').addEventListener('click', () => {
-    const blob = new Blob([ics], {type: 'text/calendar;charset=utf-8'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'wedding-invite.ics';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    'END:VCALENDAR',
+  ];
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], {
+    type: 'text/calendar;charset=utf-8',
   });
-})();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ahmed-mariam-wedding.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+});
 
-/* ================= RSVP ================= */
-(function rsvp(){
-  const form  = document.getElementById('rsvpForm');
-  const done  = document.getElementById('rsvpDone');
-  const nameEl = document.getElementById('rName');
-  const errEl  = document.getElementById('formError');
-  const guests = document.getElementById('guestsField');
-  const doneTitle = document.getElementById('doneTitle');
-  const doneText  = document.getElementById('doneText');
-  const doneMsg   = document.getElementById('doneMsg');
+/* ── 5. RSVP ─────────────────────────────────────────────── */
 
-  form.querySelectorAll('input[name=attending]').forEach(r => {
-    r.addEventListener('change', () => {
-      const yes = form.querySelector('input[name=attending]:checked').value === 'yes';
-      guests.style.display = yes ? 'flex' : 'none';
-    });
+const seg = document.getElementById('seg');
+const guestsEl = document.getElementById('guests');
+const form = document.getElementById('rsvpForm');
+const done = document.getElementById('rsvpDone');
+const doneText = document.getElementById('doneText');
+const againBtn = document.getElementById('againBtn');
+let attending = 'نعم، سأحضر';
+let guests = 2;
+
+seg?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.seg__opt');
+  if (!btn) return;
+  [...seg.children].forEach((b) => {
+    b.classList.toggle('is-on', b === btn);
+    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
   });
+  attending = btn.dataset.val;
+});
 
-  function buildMessage(name, attending, count){
-    const yes = attending === 'yes';
-    return [
-      'تأكيد حضور · ' + WEDDING.title,
-      'الاسم: ' + name,
-      yes ? 'هحضر: أيوة' : 'هحضر: للأسف مش هقدر',
-      yes ? 'عدد الأفراد: ' + count : ''
-    ].filter(Boolean).join('\n');
+document.getElementById('minus')?.addEventListener('click', () => {
+  guests = Math.max(1, guests - 1);
+  guestsEl.textContent = toAr(guests);
+});
+document.getElementById('plus')?.addEventListener('click', () => {
+  guests = Math.min(10, guests + 1);
+  guestsEl.textContent = toAr(guests);
+});
+
+form?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('rsvpName');
+  const note = document.getElementById('note').value.trim();
+  if (!name.value.trim()) {
+    name.focus();
+    name.style.borderColor = 'rgba(107,31,42,.6)';
+    return;
   }
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const name = nameEl.value.trim();
-    if (name.length < 2){
-      errEl.hidden = false;
-      nameEl.focus();
-      return;
-    }
-    errEl.hidden = true;
+  const msg = [
+    'تأكيد حضور — حفل زفاف أحمد ومريم',
+    `الاسم: ${name.value.trim()}`,
+    `الحضور: ${attending}`,
+    attending === 'نعم، سأحضر' ? `عدد الأشخاص: ${toAr(guests)}` : null,
+    note ? `رسالة: ${note}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
 
-    const attending = form.querySelector('input[name=attending]:checked').value;
-    const count = document.getElementById('rGuests').value;
-    const msg = buildMessage(name, attending, count);
-    const waUrl = 'https://wa.me/' + WEDDING.coupleWhatsApp +
-                  '?text=' + encodeURIComponent(msg);
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
 
-    window.open(waUrl, '_blank', 'noopener');
+  doneText.textContent =
+    attending === 'نعم، سأحضر'
+      ? `سجّلنا حضورك يا ${name.value.trim()} — ${toAr(guests)} أشخاص. في انتظارك.`
+      : `شكرًا لإبلاغنا يا ${name.value.trim()}، سنفتقدك.`;
+  form.hidden = true;
+  done.hidden = false;
+  done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 
-    doneTitle.textContent = attending === 'yes'
-      ? 'تمام يا ' + name + '، مستنيينك'
-      : 'شكرًا يا ' + name;
-    doneText.textContent = attending === 'yes'
-      ? 'افتح واتساب ودوس إرسال عشان الرد يوصلنا.'
-      : 'زعلانين إنك مش هتيجي، وافتح واتساب ودوس إرسال عشان نعرف.';
-    doneMsg.textContent = msg;
-
-    form.hidden = true;
-    done.hidden = false;
-    done.scrollIntoView({block: 'center', behavior: 'smooth'});
-  });
-
-  document.getElementById('editBtn').addEventListener('click', () => {
-    done.hidden = true;
-    form.hidden = false;
-    nameEl.focus();
-  });
-})();
-
-/* ================= SCROLL REVEAL ================= */
-const revealNow = (function(){
-  let io = null;
-  return function(){
-    const targets = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)){
-      targets.forEach(t => t.classList.add('in'));
-      return;
-    }
-    if (!io){
-      io = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-          if (en.isIntersecting){
-            en.target.classList.add('in');
-            io.unobserve(en.target);
-          }
-        });
-      }, {threshold: .14, rootMargin: '0px 0px -8% 0px'});
-    }
-    targets.forEach(t => io.observe(t));
-  };
-})();
-revealNow();
+againBtn?.addEventListener('click', () => {
+  done.hidden = true;
+  form.hidden = false;
+  document.getElementById('rsvpName').style.borderColor = '';
+});
