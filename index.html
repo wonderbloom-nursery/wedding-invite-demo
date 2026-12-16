@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E7">
+<title>دعوة فرح · أحمد &amp; مريم</title>
+<meta name="description" content="دعوة فرح أحمد ومريم — الجمعة ١٢ مارس ٢٠٢٧">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234E5D45'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23F7F2E7'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body class="locked">
+
+<!-- ============ ENVELOPE ============ -->
+<div class="envelope-stage" id="envelopeStage">
+  <div class="env-bg-pattern" aria-hidden="true"></div>
+  <p class="env-kicker">دعوة</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+    <div class="env-back"></div>
+    <div class="env-card">
+      <span class="env-card-line">أحمد &amp; مريم</span>
+      <span class="env-card-sub">١٢ مارس ٢٠٢٧</span>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="wax">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.6"/>
+        <g fill="none" stroke="#F8F1E1" stroke-width="2.6" stroke-linecap="round" opacity=".95">
+          <path d="M50 72V42"/>
+          <path d="M50 52c-5.5-2-9.5-6.5-10.5-12 6.5 1 9.5 5.5 10.5 12z"/>
+          <path d="M50 52c5.5-2 9.5-6.5 10.5-12-6.5 1-9.5 5.5-10.5 12z"/>
+          <path d="M50 62c-5.5-2-9.5-6.5-10.5-12 6.5 1 9.5 5.5 10.5 12z"/>
+          <path d="M50 62c5.5-2 9.5-6.5 10.5-12-6.5 1-9.5 5.5-10.5 12z"/>
+          <circle cx="50" cy="37" r="3.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <p class="env-hint" id="envHint">اضغط على الظرف لتفتح الدعوة</p>
+</div>
+
+<main id="page">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="orn orn-top" aria-hidden="true">
+      <svg viewBox="0 0 220 60"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M110 8c0 14-8 22-8 22s8 8 8 22"/>
+        <path d="M110 8c0 14 8 22 8 22s-8 8-8 22"/>
+        <path d="M110 20c-14-2-22 6-24 14 10 2 20-4 24-14z"/>
+        <path d="M110 20c14-2 22 6 24 14-10 2-20-4-24-14z"/>
+        <path d="M110 36c-14-2-22 6-24 14 10 2 20-4 24-14z"/>
+        <path d="M110 36c14-2 22 6 24 14-10 2-20-4-24-14z"/>
+      </g></svg>
+    </div>
+
+    <p class="kicker">بسم الله الرحمن الرحيم</p>
+    <p class="invite-line">يتشرّف السيد / محمد عبد الرحمن وأسرته<br>بدعوتكم لحضور حفل زفاف</p>
+
+    <h1 class="names">
+      <span class="name">أحمد</span>
+      <span class="amp">&amp;</span>
+      <span class="name">مريم</span>
+    </h1>
+
+    <p class="date-line">
+      <span class="dow">الجمعة</span>
+      <span class="dot">·</span>
+      <span class="num">١٢</span>
+      <span class="mon">مارس</span>
+      <span class="dot">·</span>
+      <span class="num">٢٠٢٧</span>
+    </p>
+
+    <a href="#countdown" class="scroll-cue" aria-label="لأسفل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section class="countdown-sec" id="countdown">
+    <h2 class="sec-title">باقي على الفرح</h2>
+    <div class="count-grid" id="countGrid" aria-live="polite">
+      <div class="cbox"><span class="cnum" id="cd-d">—</span><span class="clbl">يوم</span></div>
+      <div class="cbox"><span class="cnum" id="cd-h">—</span><span class="clbl">ساعة</span></div>
+      <div class="cbox"><span class="cnum" id="cd-m">—</span><span class="clbl">دقيقة</span></div>
+      <div class="cbox"><span class="cnum" id="cd-s">—</span><span class="clbl">ثانية</span></div>
+    </div>
+    <p class="cd-note" id="cdNote">الجمعة ١٢ مارس ٢٠٢٧ · الساعة ٧ مساءً</p>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery-sec">
+    <h2 class="sec-title">لحظاتنا</h2>
+    <div class="frames">
+      <figure class="frame">
+        <div class="ph ph-1" role="img" aria-label="مكان صورة">
+          <svg class="ph-motif" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M60 104V44"/><path d="M60 64c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 64c11-4 19-13 21-24-13 2-19 11-21 24z"/><path d="M60 84c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 84c11-4 19-13 21-24-13 2-19 11-21 24z"/><circle cx="60" cy="36" r="6"/></g></svg>
+        </div>
+        <figcaption>مكان صورة</figcaption>
+      </figure>
+      <figure class="frame">
+        <div class="ph ph-2" role="img" aria-label="مكان صورة">
+          <svg class="ph-motif" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M60 104V44"/><path d="M60 64c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 64c11-4 19-13 21-24-13 2-19 11-21 24z"/><path d="M60 84c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 84c11-4 19-13 21-24-13 2-19 11-21 24z"/><circle cx="60" cy="36" r="6"/></g></svg>
+        </div>
+        <figcaption>مكان صورة</figcaption>
+      </figure>
+      <figure class="frame">
+        <div class="ph ph-3" role="img" aria-label="مكان صورة">
+          <svg class="ph-motif" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M60 104V44"/><path d="M60 64c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 64c11-4 19-13 21-24-13 2-19 11-21 24z"/><path d="M60 84c-11-4-19-13-21-24 13 2 19 11 21 24z"/><path d="M60 84c11-4 19-13 21-24-13 2-19 11-21 24z"/><circle cx="60" cy="36" r="6"/></g></svg>
+        </div>
+        <figcaption>مكان صورة</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ VENUE ============ -->
+  <section class="venue-sec">
+    <h2 class="sec-title">المكان</h2>
+    <p class="venue-name">قاعة الياسمين</p>
+    <p class="venue-addr">طريق الأهرام، الجيزة<br>بجوار نادي المساحة</p>
+    <div class="btn-row">
+      <a class="btn btn-solid" id="mapBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        افتح الخريطة
+      </a>
+      <button class="btn btn-line" id="icsBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+        أضف للتقويم
+      </button>
+    </div>
+    <p class="venue-note">الاستقبال من ٦:٣٠ مساءً</p>
+  </section>
+
+  <!-- ============ DRESS CODE ============ -->
+  <section class="dress-sec">
+    <div class="dress-inner">
+      <h2 class="sec-title light">الملابس</h2>
+      <p class="dress-txt">اللون الغالب على القاعة الزيتي والذهبي.<br>يفضّل درجات الهدوء والألوان الفاتحة.</p>
+      <div class="swatches" aria-hidden="true">
+        <span style="--c:#4E5D45"></span><span style="--c:#8A9A6B"></span><span style="--c:#B9905B"></span><span style="--c:#EADFC8"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="rsvp-sec" id="rsvp">
+    <h2 class="sec-title">تأكيد الحضور</h2>
+    <p class="rsvp-sub">ياريت تأكدلنا قبل ١ مارس عشان نحجز مكانك</p>
+
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <label class="field">
+        <span>الاسم</span>
+        <input type="text" id="rName" name="name" placeholder="اكتب اسمك" autocomplete="name" required>
+      </label>
+
+      <fieldset class="field">
+        <legend>هتحضر؟</legend>
+        <div class="choice">
+          <label class="pill"><input type="radio" name="attending" value="yes" checked><span>أيوة، جاي</span></label>
+          <label class="pill"><input type="radio" name="attending" value="no"><span>للأسف مش هقدر</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field" id="guestsField">
+        <span>عدد الأفراد</span>
+        <select id="rGuests" name="guests">
+          <option value="1">شخص واحد</option>
+          <option value="2" selected>شخصين</option>
+          <option value="3">٣ أفراد</option>
+          <option value="4">٤ أفراد</option>
+          <option value="5">٥ أفراد</option>
+        </select>
+      </label>
+
+      <p class="form-error" id="formError" hidden>اكتب اسمك الأول عشان نعرف مين جاي.</p>
+
+      <button class="btn btn-solid btn-wide" type="submit" id="rsvpBtn">
+        ابعت الرد على واتساب
+      </button>
+      <p class="form-fine">الرد بيوصل للعروسين على واتساب مباشرة، مفيش تسجيل ولا حساب.</p>
+    </form>
+
+    <div class="rsvp-done" id="rsvpDone" hidden>
+      <div class="done-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5.2 5L20 6.5"/></svg>
+      </div>
+      <h3 id="doneTitle">تمام!</h3>
+      <p id="doneText">افتح واتساب ودوس إرسال، وهنستناك.</p>
+      <p class="done-msg" id="doneMsg"></p>
+      <button class="btn btn-line" type="button" id="editBtn">تعديل الرد</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-monogram">أ &amp; م</p>
+    <p class="foot-txt">وجودكم هو أجمل هدية</p>
+    <p class="foot-fine">دعوة تجريبية · الأسماء والتاريخ والمكان للعرض فقط</p>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
