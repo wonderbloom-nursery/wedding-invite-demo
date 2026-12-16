@@ -186,6 +186,7 @@ body.opened .reveal{will-change:opacity,transform}
 }
 .card__content{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  isolation:isolate;
   padding:0 24px 112px;text-align:center;color:#3d2415;pointer-events:none;
 }
 .card__content .eyebrow{margin-bottom:10px}
@@ -224,11 +225,18 @@ body.opened .hero__img{transform:scale(1)}
 .hero__content{
   position:relative;
   z-index:2;
+  isolation:isolate;
   width:100%;
-  padding:0 24px 112px;
+  padding:0 24px 64px;
   text-align:center;
   color:var(--cream);
 }
+.hero__content::before,.card__content::before{
+  content:'';position:absolute;z-index:-1;inset:-34px -20px -44px;
+  background:radial-gradient(66% 84% at 50% 58%,rgba(13,9,6,.68) 0%,rgba(13,9,6,.44) 46%,rgba(13,9,6,0) 82%);
+  pointer-events:none;
+}
+.card__content::before{opacity:var(--cg,0)}
 .hero__content .eyebrow{margin-bottom:10px}
 
 .hero__names{

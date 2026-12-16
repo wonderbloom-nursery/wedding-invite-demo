@@ -49,7 +49,7 @@ function render(t) {
     envCard.style.top = (flipRect.top * (1 - g)).toFixed(2) + 'px';
     envCard.style.width = (flipRect.width + (window.innerWidth - flipRect.width) * g).toFixed(2) + 'px';
     envCard.style.height = (flipRect.height + (window.innerHeight - flipRect.height) * g).toFixed(2) + 'px';
-    if (envContent) envContent.style.paddingBottom = (112 * g).toFixed(1) + 'px';
+    if (envContent) { envContent.style.paddingBottom = (64 * g).toFixed(1) + 'px'; envContent.style.setProperty('--cg', g.toFixed(3)); }
   }
 
   const ph = ramp(t, 1560, 1700);
