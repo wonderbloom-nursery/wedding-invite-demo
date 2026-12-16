@@ -7,23 +7,95 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 const toAr = (n, pad = 2) =>
   String(n).padStart(pad, '0').replace(/\d/g, (d) => AR[+d]);
 
-/* ── 1. the envelope ─────────────────────────────────────── */
+/* ── 1. the envelope: flat photographic pieces, translate only ── */
 
 const gate = document.getElementById('gate');
-const openBtn = document.getElementById('openBtn');
+const envFlap = document.getElementById('envFlap');
+const envCard = document.getElementById('envCard');
+const envPhoto = document.getElementById('envPhoto');
+const envContent = document.getElementById('envContent');
 
-function openInvite() {
-  if (!gate || gate.classList.contains('is-open')) return;
-  gate.classList.add('is-open');
-  document.body.classList.remove('locked');
-  document.body.classList.add('opened');
-  window.setTimeout(() => { gate.style.display = 'none'; }, 900);
+const GATE_MS = 2200;
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const ramp = (t, a, b) => clamp01((t - a) / (b - a));
+const eio = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+const eo = (p) => 1 - Math.pow(1 - p, 3);
+
+let flipRect = null;
+let detached = false;
+
+function render(t) {
+  const flapUp = eio(ramp(t, 150, 780));
+  const rise = eo(ramp(t, 760, 1420));
+
+  envFlap.style.transform = 'translateY(' + (-560 * flapUp).toFixed(2) + 'px)';
+
+  if (!detached) envCard.style.transform = 'translateY(' + (-215 * rise).toFixed(2) + 'px)';
+
+  if (t >= 1600 && !detached) {
+    const r = envCard.getBoundingClientRect();
+    flipRect = { left: r.left, top: r.top, width: r.width, height: r.height };
+    detached = true;
+    document.body.appendChild(envCard);
+    envCard.style.position = 'fixed';
+    envCard.style.margin = '0';
+    envCard.style.transform = 'none';
+    envCard.style.zIndex = '61';
+  }
+
+  if (detached && flipRect) {
+    const g = eo(ramp(t, 1600, 2050));
+    envCard.style.left = (flipRect.left * (1 - g)).toFixed(2) + 'px';
+    envCard.style.top = (flipRect.top * (1 - g)).toFixed(2) + 'px';
+    envCard.style.width = (flipRect.width + (window.innerWidth - flipRect.width) * g).toFixed(2) + 'px';
+    envCard.style.height = (flipRect.height + (window.innerHeight - flipRect.height) * g).toFixed(2) + 'px';
+    if (envContent) envContent.style.paddingBottom = (112 * g).toFixed(1) + 'px';
+  }
+
+  const ph = ramp(t, 1560, 1700);
+  if (envContent) envContent.style.opacity = String(ramp(t, 1400, 1560));
+  envPhoto.style.opacity = String(ph);
+  if (envContent) {
+    envContent.style.color = 'rgb(' + Math.round(61 + 185 * ph) + ',' + Math.round(36 + 203 * ph) + ',' + Math.round(21 + 206 * ph) + ')';
+  }
 }
 
-openBtn?.addEventListener('click', openInvite);
-gate?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') openInvite();
-});
+let played = false;
+function finishGate() {
+  if (gate) gate.style.display = 'none';
+  document.body.classList.remove('locked');
+  document.body.classList.add('opened');
+  document.documentElement.classList.add('gate-done');
+}
+
+function playGate() {
+  if (played || !gate) return;
+  played = true;
+  document.body.classList.remove('locked');
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = Math.min(now - t0, GATE_MS);
+    render(t);
+    if (t < GATE_MS) requestAnimationFrame(step);
+    else finishGate();
+  };
+  requestAnimationFrame(step);
+}
+
+const frameParam = new URLSearchParams(location.search).get('t');
+if (frameParam !== null) {
+  const ft = Number(frameParam) || 0;
+  if (ft >= 1600) render(1600);
+  render(ft);
+  document.documentElement.classList.add('gate-done');
+  if (ft >= GATE_MS) finishGate();
+} else {
+  gate?.addEventListener('click', playGate);
+  gate?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playGate(); }
+  });
+  render(0);
+}
 
 /* ── 2. countdown ────────────────────────────────────────── */
 

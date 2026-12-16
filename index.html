@@ -9,33 +9,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?b=8">
+<link rel="stylesheet" href="styles.css?b=9">
 </head>
 <body class="locked">
 
 <!-- ── الغلاف: الظرف المختوم ───────────────────────────── -->
-<div class="gate" id="gate">
-  <img class="gate__img" src="gate.jpg?b=8" alt="">
-  <div class="gate__veil"></div>
-  <div class="gate__inner">
-    <p class="eyebrow">دعوة زفاف</p>
-    <h1 class="gate__names"><span>أحمد</span><i class="amp">&amp;</i><span>مريم</span></h1>
-    <span class="rule"></span>
-    <p class="gate__date">الجمعة ١٢ مارس ٢٠٢٧</p>
-    <button class="gate__btn" id="openBtn" type="button">
-      <span class="gate__seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 13l9-5.5"/><path d="M3 7.5v9h18v-9"/><path d="M3 7.5 12 2l9 5.5"/></svg>
-      </span>
-      افتح الدعوة
-    </button>
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="افتح الدعوة">
+  <div class="gate__stage">
+    <div class="env" id="env">
+      <div class="env__card" id="envCard">
+        <span class="env__photo" id="envPhoto"></span>
+        <div class="card__content" id="envContent">
+          <p class="eyebrow eyebrow--light">دعوة زفاف</p>
+          <h2 class="hero__names"><span>أحمد</span><i class="amp amp--light">&amp;</i><span>مريم</span></h2>
+          <span class="rule rule--light"></span>
+          <p class="hero__date">الجمعة ١٢ مارس ٢٠٢٧ · ٨:٠٠ مساءً</p>
+        </div>
+      </div>
+      <img class="env__body" src="body.png" alt="">
+      <div class="env__flapwrap" id="envFlap">
+        <img class="env__flap" src="flap.png" alt="">
+        <div class="env__text">
+          <span class="env__eyebrow">دعوة زفاف</span>
+          <span class="env__names">أحمد &amp; مريم</span>
+          <span class="env__date">الجمعة ١٢ مارس ٢٠٢٧</span>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
 </div>
 
 <main>
 
   <!-- ── الواجهة ───────────────────────────────────────── -->
   <header class="hero">
-    <img class="hero__img" src="hall.jpg?b=8" alt="قاعة الاحتفال">
+    <img class="hero__img" src="hall.jpg?b=9" alt="قاعة الاحتفال">
     <div class="hero__veil"></div>
     <div class="hero__content">
       <p class="eyebrow eyebrow--light">دعوة زفاف</p>
@@ -219,6 +228,6 @@
 
 </main>
 
-<script src="script.js?b=8"></script>
+<script src="script.js?b=9"></script>
 </body>
 </html>
