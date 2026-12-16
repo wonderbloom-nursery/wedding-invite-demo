@@ -59,7 +59,7 @@ const WEDDING = {
     if (diff <= 0){
       el.d.textContent = '0'; el.h.textContent = '00';
       el.m.textContent = '00'; el.s.textContent = '00';
-      note.textContent = 'ألف مبروك — النهاردة الفرح';
+      note.textContent = 'ألف مبروك · النهاردة الفرح';
       return;
     }
     const sec  = Math.floor(diff/1000);
@@ -93,7 +93,7 @@ const WEDDING = {
     'DTEND:'   + WEDDING.icsEndUTC,
     'SUMMARY:' + WEDDING.title,
     'LOCATION:' + WEDDING.venue,
-    'DESCRIPTION:' + 'حفل زفاف — الاستقبال من ٦:٣٠ مساءً',
+    'DESCRIPTION:' + 'حفل زفاف · الاستقبال من ٦:٣٠ مساءً',
     'BEGIN:VALARM',
     'TRIGGER:-P1D',
     'ACTION:DISPLAY',
